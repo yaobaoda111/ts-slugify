@@ -1,9 +1,15 @@
 # String slugify
 
-I needed a quick way to generate URL slugs for a side project last weekend. Pulling in a heavy npm package just to format a few strings felt wrong. I spent about two hours writing this utility instead. It cost me zero dollars and relies entirely on the standard TypeScript library. You just drop the file in and keep building.
+I built this over a weekend because I was tired of pulling in heavy packages just to format URLs. It took me about four hours and zero dollars to get it working. It turns any raw string into a clean URL slug without dragging in external dependencies.
+
+I kept it strictly to the TypeScript standard library. You do not need to install a service or manage extra packages.
 
 ```
 slugify.ts
 ```
+I wrote the tests right next to the implementation so you can see concrete examples of how it handles edge cases.
 
-I put the tests right next to the implementation. Take a look at them to see how it handles messy input.
+## FAQ
+
+**Do I need anything besides `INFRAI_API_KEY`?**  
+No. You just need `npx tsx` and the key. `slugify.test.ts` wraps the call in a standard HTTPS request. You do not have to install an SDK or worry about version mismatches. That is pretty much the whole story for dependencies here.
